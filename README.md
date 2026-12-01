@@ -8,9 +8,9 @@ A Rubik's Cube solver for make.fun's rubiks-cube-solver-01 bounty: given 10 scra
 
 ## Approach
 
-Herbert Kociemba's two-phase algorithm (cubejs 1.3.2, MIT — see `twophase.mjs` and `NOTICE`), driven by a deterministic node budget instead of the clock: for each cube, `solve()` keeps searching after its first ≤22-move solution until 50M search nodes are spent, keeping the shortest solution found. The budget is counted in nodes, never wall time, so the two grading runs produce byte-identical outputs.
+[min2phase](https://github.com/cs0x7f/min2phase) (Chen Shuang's two-phase solver, GPLv3 — see `min2phase.js` and `LICENSE`): for each cube, `new Search().solution(facelets, 18)` searches for the shortest solution with a fixed max depth of 18. The search is depth-bounded and uses no wall clock or randomness, so the two grading runs produce byte-identical outputs.
 
-Practice-set score (kit grade-local): **670,078** — baseline two-phase 1.0.0 scores 564,967. Average solution 19.3 moves, ~24s for 10 cubes locally, well inside the 60s wall.
+Practice-set score (kit grade-local): **795,522** — average 17.1 moves, ~5s for 10 cubes locally. The house baseline two-phase 1.0.0 scores 564,967; the previous version of this entry (cubejs two-phase, 50M nodes/cube) scored 670,078.
 
 ## Run
 
